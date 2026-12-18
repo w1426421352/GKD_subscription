@@ -21,6 +21,8 @@ export default defineGkdApp({
             '.comment.ui.activity.CommentListActivity',
             '.feature.short_container_feature.ui.ShortContainerHostActivity',
           ],
+          // 首页搜索框的轮播提示词 ("自动跳过开屏广告" 等) 会被 [text*="跳过"] 误匹配
+          excludeMatches: '[vid="text_switcher"]',
           matches:
             '([vid="btn_skip"][visibleToUser=true]) || ([text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true])',
           exampleUrls: 'https://e.gkd.li/e129aaa6-bf4f-4455-9242-a6779667d814',
